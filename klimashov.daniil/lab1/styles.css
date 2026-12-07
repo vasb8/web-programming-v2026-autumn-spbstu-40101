@@ -1,0 +1,41 @@
+body {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding-top: 28px;
+  font-family: Arial, sans-serif;
+}
+
+.registration-form {
+  box-sizing: border-box;
+  width: 400px;
+  padding: 8px;
+  background-color: white;
+  box-shadow: 0 0 0 9px #f7f7f7;
+}
+
+.registration-form input,
+.registration-form button {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 46px;
+  font-size: 20px;
+}
+
+.registration-form input {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border: 1px solid #d3d3d3;
+}
+
+.registration-form button {
+  color: white;
+  background-color: #0056ff;
+  border: 0;
+  cursor: pointer;
+}
+
+.registration-form button:hover {
+  background-color: #417ffb;
+}
