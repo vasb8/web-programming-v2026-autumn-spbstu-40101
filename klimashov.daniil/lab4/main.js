@@ -184,30 +184,34 @@ function renderStatistics() {
   const byCourse = groupStudentsByCourse(courses);
   const maxCourses = getCoursesWithMostStudents(courses);
 
-  statistics.appendChild(makeElement("h3", "Курсы по количеству студентов"));
+  const countHeading = "Курсы по количеству студентов";
+  statistics.appendChild(makeElement("h3", countHeading));
   const counts = Object.keys(byCount);
   counts.sort((a, b) => Number(a) - Number(b));
   for (const count of counts) {
     const titles = byCount[count].map((course) => course.title);
-    statistics.appendChild(makeElement("p", `${count}: ${titles.join(", ")}`));
+    const countText = `${count}: ${titles.join(", ")}`;
+    statistics.appendChild(makeElement("p", countText));
   }
 
   statistics.appendChild(makeElement("h3", "Уникальные студенты"));
-  const names = uniqueStudents.map((student) => {
+  const uniqueNames = uniqueStudents.map((student) => {
     return `${student.name} (ID: ${student.id})`;
   });
-  statistics.appendChild(makeElement("p", names.join(", ") || "Студентов нет"));
+  const uniqueText = uniqueNames.join(", ") || "Студентов нет";
+  statistics.appendChild(makeElement("p", uniqueText));
 
   statistics.appendChild(makeElement("h3", "Студенты по курсам"));
   for (const course of courses) {
     const students = byCourse[course.courseId];
     const studentNames = students.map((student) => student.name);
-    const names = studentNames.join(", ") || "нет студентов";
-    const text = `${course.title}: ${names}`;
+    const courseNames = studentNames.join(", ") || "нет студентов";
+    const text = `${course.title}: ${courseNames}`;
     statistics.appendChild(makeElement("p", text));
   }
 
-  statistics.appendChild(makeElement("h3", "Курсы с максимумом студентов"));
+  const maxHeading = "Курсы с максимумом студентов";
+  statistics.appendChild(makeElement("h3", maxHeading));
   const maxTitles = maxCourses.map((course) => course.title);
   const maxText = maxTitles.join(", ") || "Курсов нет";
   statistics.appendChild(makeElement("p", maxText));

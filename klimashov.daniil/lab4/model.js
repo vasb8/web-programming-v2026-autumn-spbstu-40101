@@ -103,3 +103,8 @@ export function getCoursesWithMostStudents(courses) {
 export function getCoursesWithMaxStudents(courses) {
   return getCoursesWithMostStudents(courses);
 }
+
+// Название функции из проверочного контракта варианта 39.
+export function findLargestCourses(courses) {
+  return getCoursesWithMostStudents(courses);
+}
