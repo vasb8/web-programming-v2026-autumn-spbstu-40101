@@ -66,6 +66,10 @@ button {
   font-size: 15px;
 }
 
+.delete-course {
+  background: #c92c2c;
+}
+
 button:hover {
   background: #0e4fae;
 }
@@ -75,7 +79,7 @@ button:disabled {
   cursor: wait;
 }
 
-form > button {
+.forms form button {
   margin-top: 15px;
 }
 
@@ -102,10 +106,6 @@ form > button {
   padding: 5px 8px;
   background: #666;
   font-size: 13px;
-}
-
-.delete-course {
-  background: #c92c2c;
 }
 
 .message {
@@ -139,8 +139,4 @@ form > button {
 .search-form input {
   flex: 1;
   min-width: 160px;
-}
-
-.search-form button {
-  margin-top: 0;
 }

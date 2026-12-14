@@ -61,10 +61,15 @@ export function getUniqueStudents(courses) {
 }
 
 // Курсы, на которых учится студент с заданным ID.
-export function getCoursesByStudentId(courses, studentId) {
+export function findCoursesByStudent(courses, studentId) {
   return courses.filter((course) =>
     course.students.some((student) => student.id === studentId),
   );
+}
+
+// Дополнительное имя для той же операции.
+export function getCoursesByStudentId(courses, studentId) {
+  return findCoursesByStudent(courses, studentId);
 }
 
 // Список студентов каждого курса (ключ — ID курса).
@@ -92,4 +97,9 @@ export function getCoursesWithMostStudents(courses) {
   }
 
   return courses.filter((course) => course.students.length === max);
+}
+
+// Дополнительное имя для поиска максимальных курсов.
+export function getCoursesWithMaxStudents(courses) {
+  return getCoursesWithMostStudents(courses);
 }
