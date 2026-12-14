@@ -108,12 +108,12 @@ form > button {
   background: #c92c2c;
 }
 
-#message {
+.message {
   min-height: 22px;
   color: #18743a;
 }
 
-#message.error {
+.message.error {
   color: #bb2525;
 }
 

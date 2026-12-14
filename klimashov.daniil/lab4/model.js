@@ -1,14 +1,13 @@
-// 4.1. Класс курса
+// Класс курса: номер, название и список студентов.
 export class Course {
   constructor(courseId, title, students = []) {
     this.courseId = courseId;
     this.title = title;
-    this.students = students;
+    this.students = [...students];
   }
 
   addStudent(student) {
-    // Не добавляем одного студента дважды на один курс.
-    if (this.students.some(item => item.id === student.id)) {
+    if (this.students.some((item) => item.id === student.id)) {
       return false;
     }
 
@@ -17,7 +16,7 @@ export class Course {
   }
 
   removeStudent(studentId) {
-    const index = this.students.findIndex(item => item.id === studentId);
+    const index = this.students.findIndex((item) => item.id === studentId);
     if (index === -1) {
       return false;
     }
@@ -31,30 +30,28 @@ export class Course {
   }
 }
 
-// 4.2. Работа с массивом курсов
-
 // Группировка курсов по количеству студентов.
-export function groupCoursesByStudentCount(list) {
+export function groupCoursesByStudentCount(courses) {
   const result = {};
 
-  for (const currentCourse of list) {
-    const count = currentCourse.studentCount;
-    if (result[count] === undefined) {
+  for (const course of courses) {
+    const count = course.students.length;
+    if (!result[count]) {
       result[count] = [];
     }
-    result[count].push(currentCourse);
+    result[count].push(course);
   }
 
   return result;
 }
 
-// Уникальные студенты из всех курсов (уникальность по ID).
-export function getUniqueStudents(list) {
+// Уникальные студенты по их ID.
+export function getUniqueStudents(courses) {
   const result = [];
 
-  for (const currentCourse of list) {
-    for (const student of currentCourse.students) {
-      if (!result.some(item => item.id === student.id)) {
+  for (const course of courses) {
+    for (const student of course.students) {
+      if (!result.some((item) => item.id === student.id)) {
         result.push(student);
       }
     }
@@ -63,36 +60,36 @@ export function getUniqueStudents(list) {
   return result;
 }
 
-// Все курсы, на которых учится студент с заданным ID.
-export function getCoursesByStudentId(list, studentId) {
-  return list.filter(currentCourse =>
-    currentCourse.students.some(student => student.id === studentId)
+// Курсы, на которых учится студент с заданным ID.
+export function getCoursesByStudentId(courses, studentId) {
+  return courses.filter((course) =>
+    course.students.some((student) => student.id === studentId),
   );
 }
 
-// Группировка студентов по курсам: ключ — ID курса.
-export function groupStudentsByCourse(list) {
+// Список студентов каждого курса (ключ — ID курса).
+export function groupStudentsByCourse(courses) {
   const result = {};
 
-  for (const currentCourse of list) {
-    result[currentCourse.courseId] = currentCourse.students;
+  for (const course of courses) {
+    result[course.courseId] = [...course.students];
   }
 
   return result;
 }
 
 // Все курсы с наибольшим количеством студентов.
-export function getCoursesWithMostStudents(list) {
-  if (list.length === 0) {
+export function getCoursesWithMostStudents(courses) {
+  if (courses.length === 0) {
     return [];
   }
 
   let max = 0;
-  for (const currentCourse of list) {
-    if (currentCourse.studentCount > max) {
-      max = currentCourse.studentCount;
+  for (const course of courses) {
+    if (course.students.length > max) {
+      max = course.students.length;
     }
   }
 
-  return list.filter(currentCourse => currentCourse.studentCount === max);
+  return courses.filter((course) => course.students.length === max);
 }

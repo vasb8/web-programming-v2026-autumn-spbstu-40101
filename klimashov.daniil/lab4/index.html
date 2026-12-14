@@ -15,12 +15,19 @@
       <div class="forms">
         <section class="panel">
           <h2>Добавить курс</h2>
-          <form id="course-form">
+          <form id="course-form" data-testid="entity-form">
             <label for="course-id">ID курса</label>
-            <input id="course-id" type="number" min="1" step="1" required />
+            <input
+              id="course-id"
+              name="courseId"
+              type="number"
+              min="1"
+              step="1"
+              required
+            />
 
             <label for="course-title">Название курса</label>
-            <input id="course-title" type="text" required />
+            <input id="course-title" name="title" type="text" required />
 
             <button type="submit">Добавить курс</button>
           </form>
@@ -30,24 +37,37 @@
           <h2>Добавить студента</h2>
           <form id="student-form">
             <label for="student-course">Выберите курс</label>
-            <select id="student-course" required></select>
+            <select id="student-course" name="courseId" required></select>
 
             <label for="student-id">ID студента</label>
-            <input id="student-id" type="number" min="1" step="1" required />
+            <input
+              id="student-id"
+              name="id"
+              type="number"
+              min="1"
+              step="1"
+              required
+            />
 
             <label for="student-name">Имя студента</label>
-            <input id="student-name" type="text" required />
+            <input id="student-name" name="name" type="text" required />
 
-            <button id="add-student-button" type="submit">Добавить студента</button>
+            <button id="add-student-button" type="submit">
+              Добавить студента
+            </button>
           </form>
         </section>
       </div>
 
-      <p id="message" role="status" aria-live="polite"></p>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
 
       <section>
         <h2>Список курсов</h2>
-        <div id="course-list" class="course-list"></div>
+        <div
+          id="course-list"
+          class="course-list"
+          data-testid="entity-list"
+        ></div>
       </section>
 
       <section class="panel analysis">
@@ -56,7 +76,16 @@
 
         <h3>Найти курсы студента по ID</h3>
         <form id="search-form" class="search-form">
-          <input id="search-id" type="number" min="1" step="1" placeholder="ID студента" aria-label="ID студента для поиска" required />
+          <input
+            id="search-id"
+            name="studentId"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="ID студента"
+            aria-label="ID студента для поиска"
+            required
+          />
           <button type="submit">Найти курсы</button>
         </form>
         <p id="search-result" aria-live="polite"></p>
