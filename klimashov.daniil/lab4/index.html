@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Курсы и студенты — лабораторная №4</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Курсы и студенты</h1>
+      <p class="description">Лабораторная работа №4, вариант 39</p>
+
+      <div class="forms">
+        <section class="panel">
+          <h2>Добавить курс</h2>
+          <form id="course-form">
+            <label for="course-id">ID курса</label>
+            <input id="course-id" type="number" min="1" step="1" required />
+
+            <label for="course-title">Название курса</label>
+            <input id="course-title" type="text" required />
+
+            <button type="submit">Добавить курс</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Добавить студента</h2>
+          <form id="student-form">
+            <label for="student-course">Выберите курс</label>
+            <select id="student-course" required></select>
+
+            <label for="student-id">ID студента</label>
+            <input id="student-id" type="number" min="1" step="1" required />
+
+            <label for="student-name">Имя студента</label>
+            <input id="student-name" type="text" required />
+
+            <button id="add-student-button" type="submit">Добавить студента</button>
+          </form>
+        </section>
+      </div>
+
+      <p id="message" role="status" aria-live="polite"></p>
+
+      <section>
+        <h2>Список курсов</h2>
+        <div id="course-list" class="course-list"></div>
+      </section>
+
+      <section class="panel analysis">
+        <h2>Анализ курсов (задание 4.2)</h2>
+        <div id="statistics"></div>
+
+        <h3>Найти курсы студента по ID</h3>
+        <form id="search-form" class="search-form">
+          <input id="search-id" type="number" min="1" step="1" placeholder="ID студента" aria-label="ID студента для поиска" required />
+          <button type="submit">Найти курсы</button>
+        </form>
+        <p id="search-result" aria-live="polite"></p>
+      </section>
+    </main>
+  </body>
+</html>
