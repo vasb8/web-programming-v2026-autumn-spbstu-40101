@@ -5,20 +5,20 @@ import {
   findCoursesByStudent,
   groupStudentsByCourse,
   getCoursesWithMostStudents,
-} from "./model.js";
+} from './model.js';
 
-const STORAGE_KEY = "variant39_lab4_courses";
+const STORAGE_KEY = 'variant39_lab4_courses';
 
 function initialCourses() {
   return [
-    new Course(1, "JavaScript", [
-      { id: 1, name: "Анна" },
-      { id: 2, name: "Иван" },
+    new Course(1, 'JavaScript', [
+      {id: 1, name: 'Анна'},
+      {id: 2, name: 'Иван'},
     ]),
-    new Course(2, "HTML и CSS", [{ id: 2, name: "Иван" }]),
-    new Course(3, "Python", [
-      { id: 1, name: "Анна" },
-      { id: 3, name: "Оля" },
+    new Course(2, 'HTML и CSS', [{id: 2, name: 'Иван'}]),
+    new Course(3, 'Python', [
+      {id: 1, name: 'Анна'},
+      {id: 3, name: 'Оля'},
     ]),
   ];
 }
@@ -58,7 +58,7 @@ function delay() {
 async function addCourse(courseId, title) {
   await delay();
   if (courses.some((course) => course.courseId === courseId)) {
-    throw new Error("Курс с таким ID уже существует");
+    throw new Error('Курс с таким ID уже существует');
   }
   courses.push(new Course(courseId, title));
 }
@@ -72,7 +72,7 @@ async function addStudentToCourse(courseId, student) {
   await delay();
   const course = courses.find((item) => item.courseId === courseId);
   if (!course || !course.addStudent(student)) {
-    throw new Error("Студент с таким ID уже есть на курсе");
+    throw new Error('Студент с таким ID уже есть на курсе');
   }
 }
 
@@ -80,29 +80,29 @@ async function removeStudentFromCourse(courseId, studentId) {
   await delay();
   const course = courses.find((item) => item.courseId === courseId);
   if (!course || !course.removeStudent(studentId)) {
-    throw new Error("Студент не найден на курсе");
+    throw new Error('Студент не найден на курсе');
   }
 }
 
-function makeElement(tag, text = "") {
+function makeElement(tag, text = '') {
   const element = document.createElement(tag);
   element.textContent = text;
   return element;
 }
 
 function showMessage(text, isError = false) {
-  const message = document.getElementById("message");
+  const message = document.getElementById('message');
   message.textContent = text;
-  message.className = isError ? "message error" : "message";
+  message.className = isError ? 'message error' : 'message';
 }
 
 function renderCourseOptions() {
-  const select = document.getElementById("student-course");
+  const select = document.getElementById('student-course');
   const selectedId = select.value;
   select.replaceChildren();
 
   for (const course of courses) {
-    const option = document.createElement("option");
+    const option = document.createElement('option');
     option.value = course.courseId;
     option.textContent = `${course.title} (ID: ${course.courseId})`;
     select.appendChild(option);
@@ -121,40 +121,40 @@ function renderCourses() {
   list.replaceChildren();
 
   if (courses.length === 0) {
-    list.appendChild(makeElement("p", "Пока нет курсов"));
+    list.appendChild(makeElement('p', 'Пока нет курсов'));
   }
 
   for (const course of courses) {
-    const card = makeElement("article");
-    card.className = "card";
-    card.dataset.testid = "entity-card";
+    const card = makeElement('article');
+    card.className = 'card';
+    card.dataset.testid = 'entity-card';
 
-    const heading = makeElement("h3");
+    const heading = makeElement('h3');
     heading.textContent = `${course.title} (ID: ${course.courseId})`;
     card.appendChild(heading);
 
-    const count = makeElement("p");
+    const count = makeElement('p');
     count.textContent = `Количество студентов: ${course.studentCount}`;
     card.appendChild(count);
 
-    const studentsList = document.createElement("ul");
+    const studentsList = document.createElement('ul');
     if (course.students.length === 0) {
-      studentsList.appendChild(makeElement("li", "Студентов пока нет"));
+      studentsList.appendChild(makeElement('li', 'Студентов пока нет'));
     }
 
     for (const student of course.students) {
-      const item = document.createElement("li");
+      const item = document.createElement('li');
       const label = `${student.name} (ID: ${student.id})`;
-      item.appendChild(makeElement("span", label));
+      item.appendChild(makeElement('span', label));
 
-      const button = makeElement("button", "Удалить студента");
-      button.type = "button";
-      button.dataset.testid = "delete-student";
-      button.addEventListener("click", () => {
+      const button = makeElement('button', 'Удалить студента');
+      button.type = 'button';
+      button.dataset.testid = 'delete-student';
+      button.addEventListener('click', () => {
         const operation = () => {
           return removeStudentFromCourse(course.courseId, student.id);
         };
-        runAction(operation, "Студент удалён");
+        runAction(operation, 'Студент удалён');
       });
       item.appendChild(button);
       studentsList.appendChild(item);
@@ -162,13 +162,13 @@ function renderCourses() {
 
     card.appendChild(studentsList);
 
-    const deleteButton = makeElement("button", "Удалить курс");
-    deleteButton.className = "delete-course";
-    deleteButton.type = "button";
-    deleteButton.dataset.testid = "delete-entity";
-    deleteButton.addEventListener("click", () => {
+    const deleteButton = makeElement('button', 'Удалить курс');
+    deleteButton.className = 'delete-course';
+    deleteButton.type = 'button';
+    deleteButton.dataset.testid = 'delete-entity';
+    deleteButton.addEventListener('click', () => {
       const operation = () => removeCourse(course.courseId);
-      runAction(operation, "Курс удалён");
+      runAction(operation, 'Курс удалён');
     });
     card.appendChild(deleteButton);
     list.appendChild(card);
@@ -176,7 +176,7 @@ function renderCourses() {
 }
 
 function renderStatistics() {
-  const statistics = document.getElementById("statistics");
+  const statistics = document.getElementById('statistics');
   statistics.replaceChildren();
 
   const byCount = groupCoursesByStudentCount(courses);
@@ -184,59 +184,59 @@ function renderStatistics() {
   const byCourse = groupStudentsByCourse(courses);
   const maxCourses = getCoursesWithMostStudents(courses);
 
-  const countHeading = "Курсы по количеству студентов";
-  statistics.appendChild(makeElement("h3", countHeading));
+  const countHeading = 'Курсы по количеству студентов';
+  statistics.appendChild(makeElement('h3', countHeading));
   const counts = Object.keys(byCount);
   counts.sort((a, b) => Number(a) - Number(b));
   for (const count of counts) {
     const titles = byCount[count].map((course) => course.title);
-    const countText = `${count}: ${titles.join(", ")}`;
-    statistics.appendChild(makeElement("p", countText));
+    const countText = `${count}: ${titles.join(', ')}`;
+    statistics.appendChild(makeElement('p', countText));
   }
 
-  statistics.appendChild(makeElement("h3", "Уникальные студенты"));
+  statistics.appendChild(makeElement('h3', 'Уникальные студенты'));
   const uniqueNames = uniqueStudents.map((student) => {
     return `${student.name} (ID: ${student.id})`;
   });
-  const uniqueText = uniqueNames.join(", ") || "Студентов нет";
-  statistics.appendChild(makeElement("p", uniqueText));
+  const uniqueText = uniqueNames.join(', ') || 'Студентов нет';
+  statistics.appendChild(makeElement('p', uniqueText));
 
-  statistics.appendChild(makeElement("h3", "Студенты по курсам"));
+  statistics.appendChild(makeElement('h3', 'Студенты по курсам'));
   for (const course of courses) {
     const students = byCourse[course.courseId];
     const studentNames = students.map((student) => student.name);
-    const courseNames = studentNames.join(", ") || "нет студентов";
+    const courseNames = studentNames.join(', ') || 'нет студентов';
     const text = `${course.title}: ${courseNames}`;
-    statistics.appendChild(makeElement("p", text));
+    statistics.appendChild(makeElement('p', text));
   }
 
-  const maxHeading = "Курсы с максимумом студентов";
-  statistics.appendChild(makeElement("h3", maxHeading));
+  const maxHeading = 'Курсы с максимумом студентов';
+  statistics.appendChild(makeElement('h3', maxHeading));
   const maxTitles = maxCourses.map((course) => course.title);
-  const maxText = maxTitles.join(", ") || "Курсов нет";
-  statistics.appendChild(makeElement("p", maxText));
+  const maxText = maxTitles.join(', ') || 'Курсов нет';
+  statistics.appendChild(makeElement('p', maxText));
 }
 
 function renderSearchResult() {
-  const input = document.getElementById("search-id");
-  const result = document.getElementById("search-result");
-  if (input.value === "") {
-    result.textContent = "";
+  const input = document.getElementById('search-id');
+  const result = document.getElementById('search-result');
+  if (input.value === '') {
+    result.textContent = '';
     return;
   }
 
   const found = findCoursesByStudent(courses, Number(input.value));
   const titles = found.map((course) => course.title);
   result.textContent = titles.length
-    ? `Найденные курсы: ${titles.join(", ")}`
-    : "Студент с таким ID не найден";
+    ? `Найденные курсы: ${titles.join(', ')}`
+    : 'Студент с таким ID не найден';
 }
 
 function updateButtons() {
-  document.querySelectorAll("button").forEach((button) => {
+  document.querySelectorAll('button').forEach((button) => {
     button.disabled = busy;
   });
-  const addStudentButton = document.getElementById("add-student-button");
+  const addStudentButton = document.getElementById('add-student-button');
   if (courses.length === 0) {
     addStudentButton.disabled = true;
   }
@@ -273,45 +273,45 @@ async function runAction(operation, successMessage) {
   }
 }
 
-const courseForm = document.getElementById("course-form");
-courseForm.addEventListener("submit", async (event) => {
+const courseForm = document.getElementById('course-form');
+courseForm.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const courseId = Number(document.getElementById("course-id").value);
-  const title = document.getElementById("course-title").value.trim();
+  const courseId = Number(document.getElementById('course-id').value);
+  const title = document.getElementById('course-title').value.trim();
 
   if (!Number.isInteger(courseId) || courseId <= 0 || !title) {
-    showMessage("Проверьте ID и название курса", true);
+    showMessage('Проверьте ID и название курса', true);
     return;
   }
 
   const operation = () => addCourse(courseId, title);
-  if (await runAction(operation, "Курс добавлен")) {
+  if (await runAction(operation, 'Курс добавлен')) {
     courseForm.reset();
   }
 });
 
-const studentForm = document.getElementById("student-form");
-studentForm.addEventListener("submit", async (event) => {
+const studentForm = document.getElementById('student-form');
+studentForm.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const courseId = Number(document.getElementById("student-course").value);
-  const studentId = Number(document.getElementById("student-id").value);
-  const name = document.getElementById("student-name").value.trim();
+  const courseId = Number(document.getElementById('student-course').value);
+  const studentId = Number(document.getElementById('student-id').value);
+  const name = document.getElementById('student-name').value.trim();
 
   if (!Number.isInteger(studentId) || studentId <= 0 || !name) {
-    showMessage("Проверьте ID и имя студента", true);
+    showMessage('Проверьте ID и имя студента', true);
     return;
   }
 
-  const student = { id: studentId, name };
+  const student = {id: studentId, name};
   const operation = () => addStudentToCourse(courseId, student);
-  if (await runAction(operation, "Студент добавлен")) {
-    document.getElementById("student-id").value = "";
-    document.getElementById("student-name").value = "";
+  if (await runAction(operation, 'Студент добавлен')) {
+    document.getElementById('student-id').value = '';
+    document.getElementById('student-name').value = '';
   }
 });
 
-const searchForm = document.getElementById("search-form");
-searchForm.addEventListener("submit", (event) => {
+const searchForm = document.getElementById('search-form');
+searchForm.addEventListener('submit', (event) => {
   event.preventDefault();
   renderSearchResult();
 });
